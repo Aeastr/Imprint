@@ -1,0 +1,223 @@
+{
+  "features": [
+    "refractivity",
+    "specular-location"
+  ],
+  "fill": "system-light",
+  "groups": [
+    {
+      "blur-material": 0.35,
+      "layers": [
+        {
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "gray:0.07500,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "gray:0.95000,1.00000"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "gray:1.00000,1.00000"
+              }
+            }
+          ],
+          "glass": true,
+          "image-name": "contact.svg",
+          "name": "Fingertips",
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "lighting": "individual",
+      "name": "Fingertips",
+      "refractivity": {
+        "depth": 0,
+        "enabled": false,
+        "strength": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.56
+      },
+      "specular": "inside",
+      "translucency": {
+        "enabled": true,
+        "value": 0.26
+      }
+    },
+    {
+      "blur-material": 0.35,
+      "layers": [
+        {
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "gray:0.25000,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "gray:0.77000,1.00000"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "gray:1.00000,0.72000"
+              }
+            }
+          ],
+          "glass": true,
+          "image-name": "upper.svg",
+          "name": "Recent positions",
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "lighting": "individual",
+      "name": "Recent positions",
+      "refractivity": {
+        "depth": 0,
+        "enabled": false,
+        "strength": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.56
+      },
+      "specular": "inside",
+      "translucency": {
+        "enabled": true,
+        "value": 0.26
+      }
+    },
+    {
+      "blur-material": 0.35,
+      "layers": [
+        {
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "gray:0.41500,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "gray:0.60000,1.00000"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "gray:1.00000,0.53000"
+              }
+            }
+          ],
+          "glass": true,
+          "image-name": "middle.svg",
+          "name": "Mid-swipe",
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "lighting": "individual",
+      "name": "Mid-swipe",
+      "refractivity": {
+        "depth": 0,
+        "enabled": false,
+        "strength": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.56
+      },
+      "specular": "inside",
+      "translucency": {
+        "enabled": true,
+        "value": 0.26
+      }
+    },
+    {
+      "blur-material": 0.35,
+      "layers": [
+        {
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "gray:0.56000,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "gray:0.45000,1.00000"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "gray:1.00000,0.32000"
+              }
+            }
+          ],
+          "glass": true,
+          "image-name": "lower.svg",
+          "name": "Starting positions",
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "lighting": "individual",
+      "name": "Starting positions",
+      "refractivity": {
+        "depth": 0,
+        "enabled": false,
+        "strength": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.56
+      },
+      "specular": "inside",
+      "translucency": {
+        "enabled": true,
+        "value": 0.26
+      }
+    }
+  ],
+  "supported-platforms": {
+    "circles": [
+      "watchOS"
+    ],
+    "squares": "shared"
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "features" : [
+    "refractivity",
+    "specular-location"
+  ],
+  "fill" : "system-light",
+  "groups" : [
+    {
+      "blur-material" : 0.35,
+      "layers" : [
+        {
+          "fill-specializations" : [
+            {
+              "value" : {
+                "solid" : "gray:0.07500,1.00000"
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "gray:0.95000,1.00000"
+              }
+            },
+            {
+              "appearance" : "tinted",
+              "value" : {
+                "solid" : "gray:1.00000,1.00000"
+              }
+            }
+          ],
+          "glass" : true,
+          "image-name" : "contact.svg",
+          "name" : "Contact",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              0,
+              -162
+            ]
+          }
+        }
+      ],
+      "lighting" : "individual",
+      "name" : "Contact",
+      "refractivity" : {
+        "depth" : 0.12,
+        "enabled" : true,
+        "strength" : 0.12
+      },
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.56
+      },
+      "specular" : "inside",
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.26
+      }
+    },
+    {
+      "blur-material" : 0.35,
+      "layers" : [
+        {
+          "fill-specializations" : [
+            {
+              "value" : {
+                "solid" : "gray:0.12000,1.00000"
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "gray:0.90000,1.00000"
+              }
+            },
+            {
+              "appearance" : "tinted",
+              "value" : {
+                "solid" : "gray:1.00000,0.95000"
+              }
+            }
+          ],
+          "glass" : true,
+          "image-name" : "press.svg",
+          "name" : "Press",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              0,
+              14.5
+            ]
+          }
+        }
+      ],
+      "lighting" : "individual",
+      "name" : "Press",
+      "refractivity" : {
+        "depth" : 0.12,
+        "enabled" : true,
+        "strength" : 0.12
+      },
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.56
+      },
+      "specular" : "inside",
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.26
+      }
+    },
+    {
+      "blur-material" : 0.35,
+      "layers" : [
+        {
+          "fill-specializations" : [
+            {
+              "value" : {
+                "solid" : "gray:0.34000,1.00000"
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "gray:0.70000,1.00000"
+              }
+            },
+            {
+              "appearance" : "tinted",
+              "value" : {
+                "solid" : "gray:1.00000,0.62000"
+              }
+            }
+          ],
+          "glass" : true,
+          "image-name" : "flex.svg",
+          "name" : "Flex",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              0,
+              161
+            ]
+          }
+        }
+      ],
+      "lighting" : "individual",
+      "name" : "Flex",
+      "refractivity" : {
+        "depth" : 0.12,
+        "enabled" : true,
+        "strength" : 0.12
+      },
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.56
+      },
+      "specular" : "inside",
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.26
+      }
+    },
+    {
+      "blur-material" : 0.35,
+      "layers" : [
+        {
+          "fill-specializations" : [
+            {
+              "value" : {
+                "solid" : "gray:0.54000,1.00000"
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "gray:0.46000,1.00000"
+              }
+            },
+            {
+              "appearance" : "tinted",
+              "value" : {
+                "solid" : "gray:1.00000,0.36000"
+              }
+            }
+          ],
+          "glass" : true,
+          "image-name" : "base.svg",
+          "name" : "Base",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              0,
+              292
+            ]
+          }
+        }
+      ],
+      "lighting" : "individual",
+      "name" : "Base",
+      "refractivity" : {
+        "depth" : 0.12,
+        "enabled" : true,
+        "strength" : 0.12
+      },
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.56
+      },
+      "specular" : "inside",
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.26
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}

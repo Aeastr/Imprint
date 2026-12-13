@@ -1,0 +1,382 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		9D60C3E0F48A4EC197CB127D /* icon.icon in Resources */ = {isa = PBXBuildFile; fileRef = CFEA0221B6044EA599F4A553 /* icon.icon */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1A66A852C9134972AB582A01 /* ImprintMap.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ImprintMap.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		76E26E5B335330FA000DABE7 /* TouchLab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TouchLab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CFEA0221B6044EA599F4A553 /* icon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; name = icon.icon; path = assets/icon/icon.icon; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		1A66A852C9134972AB582A10 /* Exceptions for "TouchLab" folder in "ImprintMap" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Analysis/DigitizerReading.swift,
+				Analysis/RecordingHistory.swift,
+				ImprintStyle.swift,
+				RecordingShare.swift,
+			);
+			target = 1A66A852C9134972AB582A03 /* ImprintMap */;
+		};
+		1A66A852C9134972AB582A11 /* Exceptions for "ImprintMap" folder in "TouchLab" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Digitizer.swift,
+			);
+			target = 76E26E5A335330FA000DABE7 /* TouchLab */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		1A66A852C9134972AB582A02 /* ImprintMap */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				1A66A852C9134972AB582A11 /* Exceptions for "ImprintMap" folder in "TouchLab" target */,
+			);
+			path = ImprintMap;
+			sourceTree = "<group>";
+		};
+		76E26E5D335330FA000DABE7 /* TouchLab */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				1A66A852C9134972AB582A10 /* Exceptions for "TouchLab" folder in "ImprintMap" target */,
+			);
+			path = TouchLab;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1A66A852C9134972AB582A05 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		76E26E58335330FA000DABE7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		76E26E52335330FA000DABE7 = {
+			isa = PBXGroup;
+			children = (
+				76E26E5D335330FA000DABE7 /* TouchLab */,
+				1A66A852C9134972AB582A02 /* ImprintMap */,
+				CFEA0221B6044EA599F4A553 /* icon.icon */,
+				76E26E5C335330FA000DABE7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		76E26E5C335330FA000DABE7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				76E26E5B335330FA000DABE7 /* TouchLab.app */,
+				1A66A852C9134972AB582A01 /* ImprintMap.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1A66A852C9134972AB582A03 /* ImprintMap */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A66A852C9134972AB582A07 /* Build configuration list for PBXNativeTarget "ImprintMap" */;
+			buildPhases = (
+				1A66A852C9134972AB582A04 /* Sources */,
+				1A66A852C9134972AB582A05 /* Frameworks */,
+				1A66A852C9134972AB582A06 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				1A66A852C9134972AB582A02 /* ImprintMap */,
+			);
+			name = ImprintMap;
+			packageProductDependencies = (
+			);
+			productName = ImprintMap;
+			productReference = 1A66A852C9134972AB582A01 /* ImprintMap.app */;
+			productType = "com.apple.product-type.application";
+		};
+		76E26E5A335330FA000DABE7 /* TouchLab */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 76E26E6C335330FB000DABE7 /* Build configuration list for PBXNativeTarget "TouchLab" */;
+			buildPhases = (
+				76E26E57335330FA000DABE7 /* Sources */,
+				76E26E58335330FA000DABE7 /* Frameworks */,
+				76E26E59335330FA000DABE7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				76E26E5D335330FA000DABE7 /* TouchLab */,
+			);
+			name = TouchLab;
+			packageProductDependencies = (
+			);
+			productName = TouchLab;
+			productReference = 76E26E5B335330FA000DABE7 /* TouchLab.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		76E26E53335330FA000DABE7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1620;
+				LastUpgradeCheck = 1620;
+				TargetAttributes = {
+					1A66A852C9134972AB582A03 = {
+						CreatedOnToolsVersion = 27.1;
+					};
+					76E26E5A335330FA000DABE7 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+				};
+			};
+			buildConfigurationList = 76E26E56335330FA000DABE7 /* Build configuration list for PBXProject "TouchLab" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 76E26E52335330FA000DABE7;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 76E26E5C335330FA000DABE7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				76E26E5A335330FA000DABE7 /* TouchLab */,
+				1A66A852C9134972AB582A03 /* ImprintMap */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1A66A852C9134972AB582A06 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		76E26E59335330FA000DABE7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9D60C3E0F48A4EC197CB127D /* icon.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1A66A852C9134972AB582A04 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		76E26E57335330FA000DABE7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1A66A852C9134972AB582A08 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = MapIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3ST82B3Y8M;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Imprint Map";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = world.aether.ImprintMap;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		1A66A852C9134972AB582A09 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = MapIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3ST82B3Y8M;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Imprint Map";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = world.aether.ImprintMap;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		76E26E6A335330FB000DABE7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.5;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		76E26E6B335330FB000DABE7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.5;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		76E26E6D335330FB000DABE7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = icon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3ST82B3Y8M;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Imprint Lab";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = world.aether.TouchLab;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		76E26E6E335330FB000DABE7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = icon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3ST82B3Y8M;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Imprint Lab";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = world.aether.TouchLab;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1A66A852C9134972AB582A07 /* Build configuration list for PBXNativeTarget "ImprintMap" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A66A852C9134972AB582A08 /* Debug */,
+				1A66A852C9134972AB582A09 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		76E26E56335330FA000DABE7 /* Build configuration list for PBXProject "TouchLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				76E26E6A335330FB000DABE7 /* Debug */,
+				76E26E6B335330FB000DABE7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		76E26E6C335330FB000DABE7 /* Build configuration list for PBXNativeTarget "TouchLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				76E26E6D335330FB000DABE7 /* Debug */,
+				76E26E6E335330FB000DABE7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 76E26E53335330FA000DABE7 /* Project object */;
+}
