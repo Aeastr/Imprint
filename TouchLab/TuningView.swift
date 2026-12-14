@@ -41,30 +41,27 @@ struct TuningView: View {
                 }
 
                 Section {
-                    ForEach(Sensitivity.allCases, id: \.self) { preset in
-                        let selected = levels.sensitivity == preset
-                        Button {
+                    Picker("Sensitivity", selection: Binding(
+                        get: { levels.sensitivity },
+                        set: { preset in
+                            guard let preset else { return }
                             if peekEnabled {
                                 peek = preset.levels.first
                                 pop = preset.levels.pop
                             } else {
                                 popOnly = preset.levels.first
                             }
-                        } label: {
-                            HStack {
-                                Text(preset.rawValue).foregroundStyle(.primary)
-                                Spacer()
-                                if selected {
-                                    Image(systemName: "checkmark")
-                                        .fontWeight(.semibold)
-                                        .foregroundStyle(Ink.signal)
-                                }
-                            }
-                            .contentShape(Rectangle())
                         }
-                        .tint(.primary)
-                        .accessibilityAddTraits(selected ? .isSelected : [])
+                    )) {
+                        ForEach(Sensitivity.allCases, id: \.self) { preset in
+                            Text(preset.rawValue).tag(Optional(preset))
+                        }
+                        if levels.sensitivity == nil {
+                            Text("Custom").tag(Sensitivity?.none)
+                        }
                     }
+                    .pickerStyle(.inline)
+                    .labelsHidden()
 
                     DisclosureGroup {
                         if peekEnabled {
@@ -129,8 +126,6 @@ struct TuningView: View {
                 }
             }
         }
-        .tint(Ink.signal)
-        .preferredColorScheme(.dark)
     }
 
     private var detectorHint: String {

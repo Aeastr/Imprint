@@ -66,7 +66,6 @@ struct MapHistoryView: View {
                 Button("OK", role: .cancel) {}
             } message: { Text("Check the remaining maps and try again.") }
         }
-        .preferredColorScheme(.dark)
     }
 }
 
@@ -85,7 +84,7 @@ private struct MapRow: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }
-            Text(details).font(.subheadline).foregroundStyle(Ink.muted)
+            Text(details).font(.subheadline).foregroundStyle(Color.secondary)
         }
         .padding(.vertical, 3)
         .monospacedDigit()
@@ -107,18 +106,18 @@ private struct MapReview: View {
     @State private var failed = false
 
     var body: some View {
-        ScrollView {
+        Form {
             if let map {
                 let marks = map.marks { $0.sample(at: time) }
-                VStack(spacing: 14) {
+                Section {
                     ZStack {
-                        MapGrid()
+                        Color(uiColor: .systemBackground)
                         PrintCanvas(marks: marks, recordedSize: map.size)
                     }
                     .aspectRatio(map.size, contentMode: .fit)
                     .frame(maxHeight: 300)
                     .clipShape(RoundedRectangle(cornerRadius: 18))
-                    .overlay(RoundedRectangle(cornerRadius: 18).stroke(Ink.muted.opacity(0.35)))
+                    .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color.secondary.opacity(0.35)))
 
                     VStack(spacing: 3) {
                         Slider(value: $time, in: 0...max(0.001, map.duration)) { Text("Recording time") }
@@ -130,40 +129,34 @@ private struct MapReview: View {
                             Spacer()
                             Text("\(map.duration, specifier: "%.3f") s")
                         }
-                        .font(.footnote).foregroundStyle(Ink.muted)
-                    }
-                    ForEach(marks) { mark in
-                        let sample = mark.sample
-                        VStack(spacing: 10) {
-                            ContactDetail(mark: mark)
-                            Divider()
-                            LabeledContent("Centre") {
-                                Text("\(sample.center.x, specifier: "%.1f"), \(sample.center.y, specifier: "%.1f") pt")
-                            }
-                            if sample.printShape != nil {
-                                LabeledContent("Radius") {
-                                    Text("\(sample.radius, specifier: "%.1f") ± \(sample.tolerance, specifier: "%.1f") pt")
-                                }
-                            }
-                            if let hid = sample.digitizer {
-                                LabeledContent("Raw radii") {
-                                    Text("\(hid.major, specifier: "%.3f") × \(hid.minor, specifier: "%.3f")")
-                                }
-                                LabeledContent("Raw twist") { Text("\(hid.twist, specifier: "%.2f")") }
-                            }
-                        }
-                        .font(.subheadline)
-                        .padding(14)
-                        .background(Ink.panel, in: RoundedRectangle(cornerRadius: 22))
+                        .font(.footnote).foregroundStyle(Color.secondary)
                     }
                 }
-                .monospacedDigit()
-                .padding(18)
+                ForEach(marks) { mark in
+                    let sample = mark.sample
+                    Section {
+                        ContactDetail(mark: mark)
+                        LabeledContent("Centre") {
+                            Text("\(sample.center.x, specifier: "%.1f"), \(sample.center.y, specifier: "%.1f") pt")
+                        }
+                        if sample.printShape != nil {
+                            LabeledContent("Radius") {
+                                Text("\(sample.radius, specifier: "%.1f") ± \(sample.tolerance, specifier: "%.1f") pt")
+                            }
+                        }
+                        if let hid = sample.digitizer {
+                            LabeledContent("Raw radii") {
+                                Text("\(hid.major, specifier: "%.3f") × \(hid.minor, specifier: "%.3f")")
+                            }
+                            LabeledContent("Raw twist") { Text("\(hid.twist, specifier: "%.2f")") }
+                        }
+                    }
+                }
             } else if failed {
                 ContentUnavailableView("Couldn’t open this map", systemImage: "exclamationmark.triangle")
             }
         }
-        .background(Ink.background.ignoresSafeArea())
+        .monospacedDigit()
         .navigationTitle("Map #\(entry.id)")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

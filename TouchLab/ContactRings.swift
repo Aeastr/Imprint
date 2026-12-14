@@ -48,25 +48,24 @@ struct ContactPad: View {
 
     var body: some View {
         let color = Ink.color(for: stage)
-        VStack(spacing: 10) {
-            ZStack {
-                ContactRings(progress: progress, color: color)
-                if active {
-                    Circle().fill(color).frame(width: 14, height: 14)
-                } else {
-                    Image(systemName: "hand.tap")
-                        .font(.system(size: 30, weight: .medium))
-                        .foregroundStyle(Ink.signal)
-                        .accessibilityHidden(true)
-                }
+        VStack(spacing: 12) {
+            if active {
+                ProgressView(value: progress)
+                    .tint(color)
+                    .frame(maxWidth: 180)
+                    .animation(reduceMotion ? nil : .linear(duration: 0.1), value: progress)
+            } else {
+                Image(systemName: "hand.tap")
+                    .font(.largeTitle)
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
             }
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.10), value: progress)
             Text(prompt)
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(active ? color : Ink.muted)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                .frame(maxWidth: .infinity)
+                .font(.body)
+                .multilineTextAlignment(.center)
         }
+        .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 20))
     }
 }

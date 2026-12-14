@@ -7,22 +7,6 @@ extension Ink {
     }
 }
 
-struct MapGrid: View {
-    var body: some View {
-        Canvas { context, size in
-            var dots = Path()
-            for x in stride(from: 12.0, through: size.width, by: 24) {
-                for y in stride(from: 12.0, through: size.height, by: 24) {
-                    dots.addEllipse(in: CGRect(x: x - 0.8, y: y - 0.8, width: 1.6, height: 1.6))
-                }
-            }
-            context.fill(dots, with: .color(Ink.muted.opacity(0.19)))
-        }
-        .background(Ink.background)
-        .accessibilityHidden(true)
-    }
-}
-
 /// The live map and touch surface share a coordinate space. The same drawing
 /// also powers the separate magnifier and the scaled history preview.
 struct PrintCanvas: View {
@@ -64,7 +48,7 @@ struct PrintCanvas: View {
                 cross.addLine(to: CGPoint(x: center.x + 3, y: center.y))
                 cross.move(to: CGPoint(x: center.x, y: center.y - 3))
                 cross.addLine(to: CGPoint(x: center.x, y: center.y + 3))
-                context.stroke(cross, with: .color(.white), lineWidth: 1)
+                context.stroke(cross, with: .color(.primary), lineWidth: 1)
                 if marks.count > 1, scale == 1 {
                     let offset = max(0, sample.radius) + max(0, sample.tolerance) + 13
                     let label = Text("#\(mark.id)").font(.caption.bold().monospacedDigit()).foregroundColor(color)
@@ -90,17 +74,17 @@ struct ContactDetail: View {
         HStack(spacing: 16) {
             PrintCanvas(marks: [mark], magnified: true)
                 .frame(width: 88, height: 88)
-                .background(Ink.background, in: Circle())
+                .background(Color(uiColor: .systemBackground), in: Circle())
             VStack(alignment: .leading, spacing: 3) {
                 if let shape = sample.printShape {
                     Text(shape.usesDigitizer ? "#\(mark.id) · Digitizer estimate" : "#\(mark.id) · Radius estimate")
                         .font(.subheadline.weight(.medium))
-                        .foregroundStyle(Ink.muted)
+                        .foregroundStyle(Color.secondary)
                     HStack(alignment: .firstTextBaseline, spacing: 5) {
                         Text(shape.area, format: .number.precision(.fractionLength(0)))
-                            .font(.system(size: 34, weight: .medium, design: .rounded))
+                            .font(.largeTitle)
                             .foregroundStyle(color)
-                        Text("pt²").font(.headline).foregroundStyle(Ink.muted)
+                        Text("pt²").font(.headline).foregroundStyle(Color.secondary)
                     }
                     if shape.usesDigitizer {
                         Text("\(format(2 * shape.major)) × \(format(2 * shape.minor)) pt · \(format(shape.degrees))°")
@@ -109,7 +93,7 @@ struct ContactDetail: View {
                     }
                 } else {
                     Text("Contact #\(mark.id)").font(.headline)
-                    Text("Position only").foregroundStyle(Ink.muted)
+                    Text("Position only").foregroundStyle(Color.secondary)
                 }
             }
             .font(.footnote)
@@ -137,7 +121,7 @@ struct MapReadout: View {
                         Text("Est. area (pt²)")
                     }
                     .font(.caption.weight(.medium))
-                    .foregroundStyle(Ink.muted)
+                    .foregroundStyle(Color.secondary)
                     HStack(spacing: 3) {
                         ForEach(marks.prefix(5)) { mark in
                             VStack(spacing: 3) {
@@ -165,7 +149,7 @@ struct MapReadout: View {
             }
         }
         .padding(14)
-        .background(Ink.panel, in: RoundedRectangle(cornerRadius: 22))
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 22))
         .frame(maxWidth: 440)
     }
 }

@@ -7,7 +7,6 @@ struct TouchLabApp: App {
     var body: some Scene {
         WindowGroup {
             LabView(history: history)
-                .preferredColorScheme(.dark)
         }
     }
 }
@@ -67,7 +66,7 @@ struct LabView: View {
                 let compact = proxy.size.height < 660
                 VStack(spacing: compact ? 14 : 22) {
                     Readout(trace: active ? trace : nil, thresholds: thresholds, compact: compact, number: number)
-                        .frame(height: min(416, max(275, proxy.size.height * 0.53)))
+                        .frame(height: min(416, proxy.size.height * 0.55))
                     ContactPad(trace: trace, testLabel: testLabel)
                         .overlay {
                             TouchSurface(thresholds: thresholds, display: display,
@@ -81,7 +80,7 @@ struct LabView: View {
                 .padding(.top, compact ? 8 : 16)
                 .padding(.bottom, compact ? 10 : 14)
             }
-            .background(Ink.background.ignoresSafeArea())
+            .navigationTitle("Imprint Lab")
             .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

@@ -44,8 +44,8 @@ struct RadiusPlot: View {
                 .padding(.leading, 28)
                 .opacity(trace == nil ? 0 : 1)
             }
-            .font(.system(size: 11.5, weight: .medium).monospacedDigit())
-            .foregroundStyle(Ink.muted)
+            .font(.caption2.monospacedDigit())
+            .foregroundStyle(Color.secondary)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(showScore ? "Press score over time" : "Contact radius over time")
             .accessibilityValue("\(count) samples over \(elapsed, specifier: "%.2f") seconds")
@@ -77,12 +77,12 @@ struct RadiusPlot: View {
             context.stroke(path, with: .color(color), style: StrokeStyle(lineWidth: 1, dash: dash))
         }
         for tick in 0...4 {
-            rule(Double(tick) / 4, color: .white.opacity(tick.isMultiple(of: 2) ? 0.14 : 0.065))
+            rule(Double(tick) / 4, color: .primary.opacity(tick.isMultiple(of: 2) ? 0.14 : 0.065))
             var line = Path()
             let x = Double(tick) * size.width / 4
             line.move(to: CGPoint(x: x, y: 0))
             line.addLine(to: CGPoint(x: x, y: size.height))
-            context.stroke(line, with: .color(.white.opacity(0.07)), lineWidth: 1)
+            context.stroke(line, with: .color(.primary.opacity(0.07)), lineWidth: 1)
         }
         guard let trace, let start = trace.pressBaseline else { return }
         if showScore || !trace.usesGeometry {
@@ -121,7 +121,7 @@ struct RadiusPlot: View {
             guard let p = point(sample) else { continue }
             let marker = Path(ellipseIn: CGRect(x: p.x - 4, y: p.y - 4, width: 8, height: 8))
             context.fill(marker, with: .color(Ink.color(for: sample.stage)))
-            context.stroke(marker, with: .color(Ink.panel), lineWidth: 1)
+            context.stroke(marker, with: .color(Color(uiColor: .systemBackground)), lineWidth: 1)
         }
     }
 }

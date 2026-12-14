@@ -44,8 +44,6 @@ struct Readout: View {
                     levelKey("Pop", value: levels.pop, stage: .pop)
                 }
             }
-            .padding(compact ? 14 : 17)
-            .background(Ink.panel, in: RoundedRectangle(cornerRadius: 22))
 
             HStack(spacing: 0) {
                 metric(filtered ? "Rest" : "Start", value: trace?.pressBaseline)
@@ -72,7 +70,7 @@ struct Readout: View {
                             Image(systemName: "arrow.left.arrow.right").font(.caption)
                         }
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.borderless)
                     .accessibilityHint(showScore ? "Show radius graph" : "Show press score graph")
                 } else if trace?.detection == .smart, trace?.baseline != nil {
                     Text("Radius fallback")
@@ -81,25 +79,25 @@ struct Readout: View {
                 }
             }
             .font(.subheadline.weight(.medium))
-            .foregroundStyle(Ink.muted)
+            .foregroundStyle(Color.secondary)
 
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 let radius = sample.flatMap { $0.radius > 0 ? $0.radius : nil }
                 HStack(alignment: .firstTextBaseline, spacing: 5) {
                     Text(number(radius))
-                        .font(.system(size: compact ? 46 : 54, weight: .medium, design: .rounded))
+                        .font(.largeTitle.weight(.semibold))
                     if let sample, radius != nil {
-                        Text("pt").font(.headline).foregroundStyle(Ink.muted)
+                        Text("pt").font(.headline).foregroundStyle(Color.secondary)
                         Text("± \(number(sample.tolerance))")
                             .font(.subheadline)
-                            .foregroundStyle(Ink.muted)
+                            .foregroundStyle(Color.secondary)
                     }
                 }
                 .accessibilityElement(children: .combine)
                 Spacer(minLength: 0)
                 Text(change)
-                    .font(.system(size: compact ? 28 : 34, weight: .semibold, design: .rounded))
-                    .foregroundStyle(Ink.color(for: stage))
+                    .font(.title2.weight(.medium))
+                    .foregroundStyle(stage == .rest ? Color.primary : Ink.color(for: stage))
             }
         }
         .lineLimit(1)
@@ -108,10 +106,10 @@ struct Readout: View {
 
     private func metric(_ name: String, value: Double?) -> some View {
         VStack(spacing: 3) {
-            Text(name).font(.caption).foregroundStyle(Ink.muted)
+            Text(name).font(.caption).foregroundStyle(Color.secondary)
             HStack(alignment: .firstTextBaseline, spacing: 3) {
                 Text(number(value)).font(.headline)
-                if value != nil { Text("pt").font(.caption).foregroundStyle(Ink.muted) }
+                if value != nil { Text("pt").font(.caption).foregroundStyle(Color.secondary) }
             }
         }
         .lineLimit(1)
@@ -137,7 +135,7 @@ struct Readout: View {
                 .frame(width: 18, height: 4)
             }
             Text(smart ? (showScore ? "\(name) \(Int(value))%" : name) : "\(name) +\(Int(value))%")
-                .foregroundStyle(reached ? color : Ink.muted)
+                .foregroundStyle(reached ? color : Color.secondary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
         }

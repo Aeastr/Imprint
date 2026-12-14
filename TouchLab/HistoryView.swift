@@ -60,8 +60,6 @@ struct HistoryView: View {
                 }
             }
         }
-        .tint(Ink.signal)
-        .preferredColorScheme(.dark)
     }
 }
 
@@ -125,51 +123,48 @@ private struct SavedTouchView: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        ScrollView {
+        Form {
             if let trace {
-                VStack(spacing: 24) {
+                Section {
                     Readout(trace: trace, thresholds: trace.thresholds, compact: false, number: nil)
                         .frame(height: 380)
-                    VStack(spacing: 12) {
-                        LabeledContent("Recorded", value: trace.startedAt.formatted(date: .abbreviated, time: .standard))
-                        LabeledContent("Display", value: trace.display.rawValue.capitalized)
-                        LabeledContent("Sensitivity", value: trace.thresholds.sensitivity?.rawValue ?? "Custom")
-                        LabeledContent("Detector", value: trace.detectorName)
-                        if let block = trace.block {
-                            LabeledContent("Detection stopped", value: block.reason.description)
-                        }
-                        if let second = trace.secondContactTime {
-                            LabeledContent("Second contact", value: "\(Int((second * 1000).rounded())) ms")
-                        }
-                        if trace.testLabel != .none {
-                            LabeledContent("Test label", value: trace.testLabel.rawValue)
-                        }
-                        if trace.ignoredMovement {
-                            LabeledContent("Movement", value: "Exceeded the press limit")
-                        }
-                        LabeledContent("Result", value: trace.cancelled ? "Interrupted" : trace.displayedStage.rawValue.capitalized)
-                        if let peek = trace.firstPeek {
-                            LabeledContent("First Peek", value: "\(Int((peek.elapsed * 1000).rounded())) ms")
-                        }
-                        if let pop = trace.firstPop {
-                            LabeledContent("First Pop", value: "\(Int((pop.elapsed * 1000).rounded())) ms")
-                        }
+                }
+                Section {
+                    LabeledContent("Recorded", value: trace.startedAt.formatted(date: .abbreviated, time: .standard))
+                    LabeledContent("Display", value: trace.display.rawValue.capitalized)
+                    LabeledContent("Sensitivity", value: trace.thresholds.sensitivity?.rawValue ?? "Custom")
+                    LabeledContent("Detector", value: trace.detectorName)
+                    if let block = trace.block {
+                        LabeledContent("Detection stopped", value: block.reason.description)
                     }
-                    .font(.subheadline)
-                    VStack(spacing: 16) {
-                        ShareTouches(entries: [entry], title: "Share this touch")
-                        if let last = history.entries.last, last.id > entry.id {
-                            ShareTouches(entries: history.entries.filter { $0.id >= entry.id },
-                                         title: "Share touches #\(entry.id)–#\(last.id)")
-                        }
+                    if let second = trace.secondContactTime {
+                        LabeledContent("Second contact", value: "\(Int((second * 1000).rounded())) ms")
+                    }
+                    if trace.testLabel != .none {
+                        LabeledContent("Test label", value: trace.testLabel.rawValue)
+                    }
+                    if trace.ignoredMovement {
+                        LabeledContent("Movement", value: "Exceeded the press limit")
+                    }
+                    LabeledContent("Result", value: trace.cancelled ? "Interrupted" : trace.displayedStage.rawValue.capitalized)
+                    if let peek = trace.firstPeek {
+                        LabeledContent("First Peek", value: "\(Int((peek.elapsed * 1000).rounded())) ms")
+                    }
+                    if let pop = trace.firstPop {
+                        LabeledContent("First Pop", value: "\(Int((pop.elapsed * 1000).rounded())) ms")
                     }
                 }
-                .padding(20)
+                Section {
+                    ShareTouches(entries: [entry], title: "Share this touch")
+                    if let last = history.entries.last, last.id > entry.id {
+                        ShareTouches(entries: history.entries.filter { $0.id >= entry.id },
+                                     title: "Share touches #\(entry.id)–#\(last.id)")
+                    }
+                }
             } else if failed {
                 ContentUnavailableView("Couldn’t load this touch", systemImage: "exclamationmark.triangle")
             }
         }
-        .background(Ink.background.ignoresSafeArea())
         .navigationTitle("Touch #\(entry.id)")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

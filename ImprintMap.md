@@ -25,8 +25,6 @@ CSV rows are grouped by `map_id` and `contact_id`. Coordinates use the top left 
 
 ## Standalone checks
 
-Run on a Mac with Xcode selected.
-
 ```sh
 (
   set -e

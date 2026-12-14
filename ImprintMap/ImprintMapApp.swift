@@ -7,8 +7,6 @@ struct ImprintMapApp: App {
     var body: some Scene {
         WindowGroup {
             FingerMapView(history: history)
-                .preferredColorScheme(.dark)
-                .tint(Ink.signal)
         }
     }
 }
@@ -35,9 +33,19 @@ private struct FingerMapView: View {
     }
 
     var body: some View {
+        NavigationStack {
+            surface
+                .navigationTitle(number.map { "\(mode.rawValue) #\($0)" } ?? "Imprint Map")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { controls }
+                .toolbar(active ? .hidden : .visible, for: .navigationBar)
+        }
+    }
+
+    private var surface: some View {
         let prints = marks
-        ZStack {
-            MapGrid().ignoresSafeArea()
+        return ZStack {
+            Color(uiColor: .systemBackground).ignoresSafeArea()
             if prints.isEmpty {
                 welcome
                     .allowsHitTesting(false)
@@ -47,7 +55,7 @@ private struct FingerMapView: View {
                     let atBottom = top.count * 2 > prints.count
                     MapReadout(marks: prints)
                         .padding(.horizontal, 18)
-                        .padding(.top, active ? 12 : 62)
+                        .padding(.top, 12)
                         .padding(.bottom, 14)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: atBottom ? .bottom : .top)
                 }
@@ -70,13 +78,6 @@ private struct FingerMapView: View {
                 }
             }
             .ignoresSafeArea()
-
-            if !active {
-                toolbar
-                    .padding(.horizontal, 14)
-                    .padding(.top, 4)
-                    .frame(maxHeight: .infinity, alignment: .top)
-            }
         }
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .sheet(isPresented: $showingHistory) { MapHistoryView(history: history) }
@@ -97,71 +98,35 @@ private struct FingerMapView: View {
     }
 
     private var welcome: some View {
-        VStack(spacing: 12) {
-            ZStack {
-                ContactRings(progress: 0.14, color: Ink.signal)
-                Image(systemName: "hand.tap")
-                    .font(.system(size: 32, weight: .medium))
-                    .foregroundStyle(Ink.signal)
-            }
-            .frame(maxWidth: 260, maxHeight: 260)
-            Text("Touch with one or more fingers")
-                .font(.headline)
-            Text("Lift to save your map.")
-                .font(.subheadline)
-                .foregroundStyle(Ink.muted)
-        }
-        .multilineTextAlignment(.center)
-        .padding(.horizontal, 20)
+        ContentUnavailableView("Touch the screen", systemImage: "hand.tap",
+                               description: Text("Use one or more fingers. Lift to save your map."))
     }
 
-    private var toolbar: some View {
-        HStack(spacing: 6) {
-            Button { showingHistory = true } label: {
-                Image(systemName: "clock.arrow.circlepath").frame(width: 44, height: 44)
-            }
-            .accessibilityLabel("Map history")
-            Spacer(minLength: 0)
-            if let number {
-                Menu {
-                    Picker("Show", selection: $mode) {
-                        ForEach(PrintMode.allCases, id: \.self) { mode in Text(mode.rawValue) }
-                    }
-                    Button("Clear screen", systemImage: "eraser") {
-                        saved = nil
-                        self.number = nil
-                    }
-                } label: {
-                    HStack(spacing: 5) {
-                        Text("\(mode.rawValue) · #\(number)").lineLimit(1).minimumScaleFactor(0.65)
-                        Image(systemName: "chevron.down").font(.caption.bold())
-                    }
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.primary)
-                    .padding(.horizontal, 10)
-                    .frame(height: 44)
+    @ToolbarContentBuilder
+    private var controls: some ToolbarContent {
+        ToolbarItem(placement: .topBarLeading) {
+            Button("Map history", systemImage: "clock.arrow.circlepath") { showingHistory = true }
+        }
+        if number != nil {
+            ToolbarTitleMenu {
+                Picker("Show", selection: $mode) {
+                    ForEach(PrintMode.allCases, id: \.self) { mode in Text(mode.rawValue) }
                 }
-            } else {
-                Text("Imprint Map").font(.headline)
-            }
-            Spacer(minLength: 0)
-            if let latest = history.entries.last {
-                Menu {
-                    ShareMaps(entries: [latest], title: "Latest map #\(latest.id)")
-                    ShareMaps(entries: history.entries, title: "All maps (\(history.entries.count))")
-                    Button("Reading the map", systemImage: "info.circle") { showingGuide = true }
-                } label: {
-                    Image(systemName: "square.and.arrow.up").frame(width: 44, height: 44)
+                Button("Clear screen", systemImage: "eraser") {
+                    saved = nil
+                    number = nil
                 }
-                .accessibilityLabel("Share maps and help")
-            } else {
-                Button { showingGuide = true } label: {
-                    Image(systemName: "info.circle").frame(width: 44, height: 44)
-                }
-                .accessibilityLabel("Reading the map")
             }
         }
-        .font(.title3)
+        ToolbarItemGroup(placement: .topBarTrailing) {
+            if let latest = history.entries.last {
+                Menu("Share maps", systemImage: "square.and.arrow.up") {
+                    ShareMaps(entries: [latest], title: "Latest map #\(latest.id)")
+                    ShareMaps(entries: history.entries, title: "All maps (\(history.entries.count))")
+                }
+            }
+            Button("Reading the map", systemImage: "info.circle") { showingGuide = true }
+        }
     }
 
     private var guide: some View {
@@ -186,6 +151,5 @@ private struct FingerMapView: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
     }
 }
